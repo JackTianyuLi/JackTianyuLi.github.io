@@ -3,716 +3,475 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Homepage - Tianyu Li</title>
+    <title>Tianyu Li</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin-top: 0px; /* 增加间距，避免被导航栏遮挡 */
-            padding-top: 0px;
-            box-sizing: border-box;
-        }
+        :root {
+    --bg: #f5f5f7;
+    --bg-card: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --border-hover: rgba(0,0,0,0.18);
+    --text: #1a1a2e;
+    --text-muted: #888899;
+    --text-dim: #555566;
+    --accent: #4a5bbf;
+    --accent-glow: rgba(74,91,191,0.08);
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+}
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Georgia', 'Times New Roman', serif;
-            line-height: 1.2;
-            color: #2c3e50 20%;
-            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);;
-            font-size: 16px;
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 18px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px;
+        /* subtle grid bg */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
         }
 
-        /* Header & Navigation */
+        /* NAV */
         header {
-            background: rgba(255, 255, 255, 0.95); 
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid #e0e0e0;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            background: rgba(245,245,247,0.85);
+            backdrop-filter: blur(16px);
         }
 
         nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            height: 56px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 1rem;
-            padding-top: 1.5rem
+            justify-content: space-between;
         }
 
         .logo {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #2c3e50;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
             text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: color 0.2s;
         }
+        .logo:hover { color: var(--text); }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 0;
         }
 
         .nav-links a {
-            color: #555;
+            font-size: 0.85rem;
+            color: var(--text-muted);
             text-decoration: none;
-            transition: color 0.3s ease;
-            font-weight: 400;
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            transition: color 0.2s, background 0.2s;
+            letter-spacing: 0.01em;
         }
 
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: #2c3e50;
-            text-decoration: underline;
-        }
+        .nav-links a:hover { color: var(--text); background: rgba(0,0,0,0.03); }
+        .nav-links a.active { color: var(--text); }
 
-        /* Main Content */
+        /* MAIN */
         main {
-            margin-top: 70px;
-            min-height: calc(100vh - 70px);
-            background: white;
-            padding-left: 2rem;
-            padding-right: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 2rem 80px;
+            position: relative;
+            z-index: 1;
         }
 
-        .page {
-            display: none;
-            animation: fadeIn 0.3s ease-in;
-        }
-
-        .page.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* Home Page - Academic Style */
-        .academic-header {
+        /* HERO */
+        .hero {
             display: flex;
             gap: 3rem;
-            margin-bottom: 3rem;
             align-items: flex-start;
+            padding: 3rem 0 4rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 4rem;
         }
 
-        .profile-section {
+        .avatar-wrap {
             flex-shrink: 0;
         }
 
-        .profile-photo {
-            width: 200px;
-            height: 200px;
-            border-radius: 8px;
+        .avatar-wrap img {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
             object-fit: cover;
-            border: 3px solid #e0e0e0;
-            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            display: block;
         }
 
-        .photo-placeholder img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        /* Optional: Center the image if it's not a perfect fit */
-        object-position: center;
-        border-radius: 6px;
+        .contact-block {
+            margin-top: 1rem;
         }
 
-        .photo-placeholder:hover {
-            border-color: #2c3e50;
-            color: #2c3e50;
+        .contact-label {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
         }
 
-        .photo-upload {
-            display: none;
-        }
-
-        .contact-info {
-            font-size: 0.9rem;
-            line-height: 1.4;
-        }
-
-        .contact-info a {
-            color: #2c3e50;
-            text-decoration: none;
-        }
-
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-
-        .bio-section {
-            flex: 1;
-        }
-
-        .name {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-        }
-
-        .title {
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 1.5rem;
-            font-style: italic;
-        }
-
-        .bio-text {
-            font-size: 1rem;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-            text-align: justify;
-        }
-
-        /* Academic Sections */
-        .academic-section {
-            margin-bottom: 3rem;
-        }
-
-        .section-title {
-            font-size: 1.5rem;
-            color: #2c3e50;
-            border-bottom: 2px solid #2c3e50;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1rem;
-            font-weight: bold;
-        }
-
-        .news-item, .award-item, .education-item, .experience-item {
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #eee;
-        }
-
-        .news-item:last-child,
-        .award-item:last-child,
-        .education-item:last-child,
-        .experience-item:last-child {
-            border-bottom: none;
-        }
-
-        .item-date {
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-        }
-
-        .item-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 0.3rem;
-        }
-
-        .item-subtitle {
-            color: #666;
-            font-style: italic;
-            margin-bottom: 0.5rem;
-        }
-
-        .item-description {
-            color: #555;
-            line-height: 1.6;
-        }
-
-        /* Projects Page - Academic Style */
-        .project-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .project-list li {
-            margin-bottom: 20px; /* Adjust as needed for spacing between projects */
-        }
-
-        .project-item {
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            background: #fafafa;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .project-item:hover {
-            border-color: #2c3e50;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-
-        .project-title {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-meta {
-            color: #666;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-description {
-            color: #555;
-            margin-bottom: 1rem;
-            line-height: 1.6;
-        }
-
-        .tech-tags {
+        .contact-links {
             display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 0.25rem;
         }
 
-        .tech-tag {
-            background: #2c3e50;
-            color: white;
+        .contact-links a {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .contact-links a:hover { color: var(--accent); }
+
+        .hero-text { flex: 1; padding-top: 0.25rem; }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--accent);
+            letter-spacing: 0.04em;
+            margin-bottom: 1.5rem;
+        }
+
+        .bio p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.75;
+            margin-bottom: 0.9rem;
+            font-weight: 300;
+        }
+
+        .bio p:last-child { margin-bottom: 0; }
+
+        .bio a { color: var(--accent); text-decoration: none; }
+        .bio a:hover { text-decoration: underline; }
+
+        /* SECTIONS */
+        .section { margin-bottom: 4rem; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-label {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* CARDS */
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 0.75rem;
+            background: var(--bg-card);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .card:last-child { margin-bottom: 0; }
+        .card:hover { border-color: var(--border-hover); background: rgba(20,20,30,0.8); }
+
+        .card-date {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            margin-bottom: 0.35rem;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.2rem;
+        }
+
+        .card-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-style: normal;
+        }
+
+        .card-body {
+            font-size: 0.875rem;
+            color: var(--text-dim);
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        .card-body a { color: var(--accent); text-decoration: none; }
+        .card-body a:hover { text-decoration: underline; }
+
+        /* NEWS special */
+        .news-card {
+            border-left: 2px solid var(--accent);
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            border-radius: 0 10px 10px 0;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.75rem;
+            background: var(--accent-glow);
+        }
+
+        /* PUB */
+        .pub-card { padding: 1.25rem 1.5rem; }
+        .pub-title { font-size: 0.92rem; font-weight: 500; color: var(--text); margin-bottom: 0.25rem; }
+        .pub-authors { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.15rem; font-family: var(--mono); }
+        .pub-journal { font-size: 0.8rem; color: var(--accent); margin-bottom: 0.6rem; }
+        .pub-links { display: flex; gap: 0.75rem; }
+        .pub-link {
+            font-size: 0.78rem;
+            font-family: var(--mono);
+            color: var(--text-muted);
+            text-decoration: none;
+            border: 1px solid var(--border);
             padding: 0.2rem 0.6rem;
             border-radius: 4px;
-            font-size: 0.8rem;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .pub-link:hover { color: var(--accent); border-color: var(--accent); }
+
+        /* FADE IN */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* CV Page */
-        .cv-upload {
-            text-align: center;
-            padding: 2rem;
-            border: 2px dashed #ccc;
-            border-radius: 8px;
-            background: #fafafa;
-            margin-bottom: 2rem;
-        }
+        .hero        { animation: fadeUp 0.5s ease both; }
+        .section:nth-child(1) { animation: fadeUp 0.5s 0.1s ease both; }
+        .section:nth-child(2) { animation: fadeUp 0.5s 0.18s ease both; }
+        .section:nth-child(3) { animation: fadeUp 0.5s 0.26s ease both; }
+        .section:nth-child(4) { animation: fadeUp 0.5s 0.34s ease both; }
+        .section:nth-child(5) { animation: fadeUp 0.5s 0.42s ease both; }
 
-        .upload-btn {
-            background: #2c3e50;
-            color: white;
-            padding: 0.8rem 1.5rem;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.3s ease;
-        }
-
-        .upload-btn:hover {
-            background: #34495e;
-        }
-
-        .pdf-viewer {
-            width: 100%;
-            height: 80vh;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-        }
-
-        /* Blog Content */
-        .blog-header {
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .blog-title {
-            font-size: 2rem;
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-        }
-
-        .blog-meta {
-            color: #666;
-            font-size: 0.9rem;
-        }
-
-        .blog-content {
-            line-height: 1.8;
-            font-size: 1rem;
-        }
-
-        .blog-content h3 {
-            color: #2c3e50;
-            margin: 2rem 0 1rem 0;
-            font-size: 1.3rem;
-        }
-
-        .blog-content p {
-            margin-bottom: 1.5rem;
-            text-align: justify;
-        }
-
-        .back-btn {
-            display: inline-block;
-            color: #2c3e50;
-            text-decoration: none;
-            margin-bottom: 2rem;
-            font-weight: 500;
-        }
-
-        .back-btn:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .academic-header {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-                gap: 2rem;
-            }
-
-            .profile-photo,
-            .photo-placeholder {
-                width: 150px;
-                height: 188px;
-            }
-
-            .name {
-                font-size: 2rem;
-            }
-
-            .nav-links {
-                gap: 1rem;
-            }
-
-            .container {
-                padding: 0 15px;
-            }
-        }
-
-        /* Links */
-        a {
-            color: #2c3e50;
-        }
-
-        a:hover {
-            color: #34495e;
+        /* RESPONSIVE */
+        @media (max-width: 640px) {
+            .hero { flex-direction: column; gap: 1.5rem; }
+            .avatar-wrap img { width: 90px; height: 90px; }
+            h1 { font-size: 1.8rem; }
+            nav { padding: 0 1rem; }
+            main { padding: 80px 1rem 60px; }
         }
     </style>
 </head>
 <body>
     <header>
-        <nav class="container">
-            <a href="#" class="logo">Welcome to the personal homepage of Tianyu Li!</a>
+        <nav>
+            <a href="./index.html" class="logo">tianyu-li.me</a>
             <ul class="nav-links">
-                <li><a href="./index.html" onclick="showPage('home')" class="active">Home</a></li>
-                <li><a href="./index.html#projects" onclick="showPage('projects')">Projects</a></li>
-                <li><a href="./index.html#cv" onclick="showPage('cv')">CV</a></li>
+                <li><a href="./index.html" class="active">Home</a></li>
+                <li><a href="./projects.html">Projects</a></li>
+                <li><a href="./cv.html">CV</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="container">
-        <!-- Home Page -->
-        <div id="home" class="page active">
-            <div class="academic-header">
-                <div class="profile-section">
-                    <div id="photo-container">
-                        <div class="profile-photo">
-                            <img src="./images/avatar1.jpg" alt="Tianyu Li" style="width:100%; height:auto;">
-                        </div>
-                    </div>
-                    
-                    <div class="contact-info">
-                        <strong>Contact Information</strong><br>
-                        Email: <a href="mailto:jacktianyuli@gmail.com">jacktianyuli@gmail.com</a><br>
-                        
-                        <strong>Links</strong><br>
+    <main>
+        <!-- HERO -->
+        <div class="hero">
+            <div class="avatar-wrap">
+                <img src="./images/avatar1.jpg" alt="Tianyu Li">
+                <div class="contact-block">
+                    <div class="contact-label">Links</div>
+                    <div class="contact-links">
+                        <a href="mailto:jacktianyuli@gmail.com">Email</a>
                         <a href="https://github.com/JackTianyuLi" target="_blank">GitHub</a>
-                        <a href="https://www.kaggle.com/code/jacktianyuli/" target="_blank">Kaggle</a>
                         <a href="https://www.linkedin.com/in/jacktianyuli/" target="_blank">LinkedIn</a>
-                        <a href="https://www.instagram.com/jtl__123/" target="_blank">Instagram</a>   
-                    </div>
-                </div>
-
-                <div class="bio-section">
-                    <h1 class="name">Tianyu Li</h1>
-                    <p class="title">Undergraduate of SUSTech | Visiting Student at UC Berkeley</p>
-
-                    
-                    <div class="bio-text">
-                        <p>Welcome to my academic homepage. I am an undergraduate student (senior) majoring in <strong>Data Science and Big Data Technology</strong> at Southern University of Science and Technology (SUSTech). Currently (Fall 2025), I am studying as a visiting student in the Berkeley International Study Program (BISP) at the University of California, Berkeley.</p>
-                        
-                        <p>My career goal is to become a Data Scientist or Machine Learning Engineer who develops solutions to optimize human performance and enhance well-being.</p>
-                        
-                        <p>Beyond academics, I am passionate about sports, particularly volleyball and tennis. I admire the technical excellence of players like <a href="https://en.wikipedia.org/wiki/Simone_Giannelli" target="_blank">Simone Giannelli</a> and <a href="https://en.wikipedia.org/wiki/Y%C5%ABki_Ishikawa" target="_blank">Ishikawa Yuki</a>, whose precision and strategy inspire my approach to both sports and research.</p>
+                        <a href="https://www.kaggle.com/code/jacktianyuli/" target="_blank">Kaggle</a>
+                        <a href="https://www.instagram.com/jtl__123/" target="_blank">Instagram</a>
                     </div>
                 </div>
             </div>
 
-            <!-- News Section -->
-            <div class="academic-section">
-                <h2 class="section-title">🔥 News</h2>
-                <div class="news-item">
-                    <div class="item-date">10/2025</div>
-                    <div class="item-description">🎉🎉 Our paper “LoR-SGS: Hyperspectral Image Compression via Low-Rank Spectral Gaussian Splatting” (with Ting Wang, Prof. Xile Zhao and Prof. Chao Wang) has been accepted by IEEE Transactions on Geoscience and Remote Sensing (TGRS)!</div>
-                </div>
-            </div>
-
-            <!-- Experience Section -->
-            <div class="academic-section">
-                <h2 class="section-title">💼 Experience</h2>
-                <div class="experience-item">
-                    <div class="item-date">06/2025 - 07/2025</div>
-                    <div class="item-title">Project Intern</div>
-                    <div class="item-subtitle">Tencent Music Entertainment Group, Shenzhen, China</div>
-                    <div class="item-description">Worked on backend model (sentence classification) fine-tuning and optimization for improved performance.</div>
-                </div>
-            </div>
-
-            <!-- Publication Section-->
-            <div class="academic-section">
-                <h2 class="section-title">📝 Publications</h2>
-                <div class="publication-item">
-                    <div class="item-date">10/2025</div>
-                    <div class="item-title">LoR-SGS: Hyperspectral Image Compression via Low-rank Spectral Gaussian Splatting</div>
-                    <div class="item-authors">Authors: Tianyu Li, Ting Wang, Xile Zhao, and Chao Wang</div>
-                    <div class="item-journal">Journal: IEEE Transactions on Geoscience and Remote Sensing (TGRS)</div>
-                    </div>
-                    <div class="item-description">
-                        <a href="https://doi.org/10.1109/TGRS.2025.3623253" target="_blank">📄 Paper</a> |
-                        <a href="https://github.com/JackTianyuLi/LoR-SGS" target="_blank">💻 Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Education Section -->
-            <div class="academic-section">
-                <h2 class="section-title">📚 Education</h2>
-                <div class="education-item">
-                    <div class="item-date">08/2022 - 06/2026 (Expected)</div>
-                    <div class="item-title">B.Sc. in Data Science and Big Data Technology</div>
-                    <div class="item-subtitle">Southern University of Science and Technology (SUSTech), China</div>
-                    <div class="item-description">Comprehensive curriculum covering machine learning, statistical analysis, and big data technologies. Focus on practical applications in data science and language/vision models.</div>
-                </div>
-                <div class="education-item">
-                    <div class="item-date">08/2025 - 12/2025</div>
-                    <div class="item-title">Berkeley International Study Program (BISP)</div>
-                    <div class="item-subtitle">University of California, Berkeley, USA</div>
-                    <div class="item-description">Gained international exposure and expanded my expertise through advanced statistics and CS coursework at one of the world's leading universities.</div>
-
-                </div>
-            </div>
-
-            <!-- Awards Section -->
-            <div class="academic-section">
-                <h2 class="section-title">🎖 Honors and Awards</h2>
-                <div class="award-item">
-                    <div class="item-date">09/2025</div>
-                    <div class="item-title">Second Prize - National Mathematical Modeling Contest</div>
-                    <div class="item-subtitle">Guangdong Division, China</div>
-                </div>
-                <div class="award-item">
-                    <div class="item-date">02/2024</div>
-                    <div class="item-title">Honorable Mention - Mathematical Contest in Modeling (MCM)</div>
-                    <div class="item-subtitle">COMAP International Competition</div>
+            <div class="hero-text">
+                <h1>Tianyu (Jack) Li 李天宇</h1>
+                <div class="subtitle">Incoming MCDS @ CMU &nbsp;|&nbsp; B.Sc. SUSTech &nbsp;|&nbsp; Visiting @ UC Berkeley</div>
+                <div class="bio">
+                    <p>I am an incoming <strong>Master of Computational Data Science</strong> student 
+                    at Carnegie Mellon University (Fall 2026), and a senior undergraduate in 
+                    <strong>Data Science and Big Data Technology</strong> at Southern University of 
+                    Science and Technology (SUSTech).</p>
+                    <p>My interest lies in <strong>machine learning engineering</strong> — from 
+                    building production-ready model serving pipelines to research in neural 
+                    representations and multimedia understanding. My background spans computer 
+                    vision and NLP, with growing interest in <strong>multimodal and speech</strong> 
+                    applications. I am actively seeking <strong>MLE internship opportunities 
+                    for Summer 2027</strong>.</p>
                 </div>
             </div>
         </div>
 
-        <!-- Research/Projects Page -->
-        <div id="projects" class="page">
-    <h2 class="section-title">Projects</h2>
-    
-    <ul class="project-list">
-        <li>
-            <a href="./projects/CS180project5.html" 
-               style="text-decoration: none; color: inherit; display: block;"
-               target="_blank">
-                <div class="project-title">UC Berkeley CS180 Project 5</div>
-                <div class="project-meta">Course project, 11/2025</div>
-                <div class="project-description">
-                    Diffsion models and flow matching
-                </div>
-                <div class="tech-tags">
-                    <span class="tech-tag">DDPM / DDIM</span>
-                    <span class="tech-tag">Image Generation & Editing</span>
-                    <span class="tech-tag">Classifier-Free Guidance</span>
-                    <span class="tech-tag">Deep Learning</span>
-                </div>
-            </a>
-        </li>
-        <li>
-            <a href="./projects/CS180project4.html" 
-               style="text-decoration: none; color: inherit; display: block;"
-               target="_blank">
-                <div class="project-title">UC Berkeley CS180 Project 4</div>
-                <div class="project-meta">Course project, 11/2025</div>
-                <div class="project-description">
-                    Neural Radiance Field
-                </div>
-                <div class="tech-tags">
-                    <span class="tech-tag">3D Reconstruction</span>
-                    <span class="tech-tag">Volumetric/Neural Rendering</span>
-                    <span class="tech-tag">Deep Learning</span>
-                </div>
-            </a>
-        </li>
-        <li>
-            <a href="./projects/CS180project3.html" 
-               style="text-decoration: none; color: inherit; display: block;"
-               target="_blank">
-                <div class="project-title">UC Berkeley CS180 Project 3</div>
-                <div class="project-meta">Course project, 10/2025</div>
-                <div class="project-description">
-                    [Auto]Stitching Photo Mosaics
-                </div>
-                <div class="tech-tags">
-                    <span class="tech-tag">Image stitching & blending</span>
-                    <span class="tech-tag">Homography</span>
-                    <span class="tech-tag">Feature matching</span>
-                </div>
-            </a>
-        </li>
-        <li>
-            <a href="./projects/CS180project2.html" 
-               style="text-decoration: none; color: inherit; display: block;"
-               target="_blank">
-                <div class="project-title">UC Berkeley CS180 Project 2</div>
-                <div class="project-meta">Course project, 09/2025</div>
-                <div class="project-description">
-                    Experiment of filters(derivative, Gaussian blurring) and frequencies on images, as well as Gaussian and Laplacian stacks, hybrid images, and image blending.
-                </div>
-                <div class="tech-tags">
-                    <span class="tech-tag">Image Processing</span>
-                    <span class="tech-tag">Gaussian filter</span>
-                    <span class="tech-tag">Frequency domain</span>
-                </div>
-            </a>
-        </li>
-        <li>
-            <a href="./projects/CS180project1.html" 
-               style="text-decoration: none; color: inherit; display: block;"
-               target="_blank">
-                <div class="project-title">UC Berkeley CS180 Project 1</div>
-                <div class="project-meta">Course project, 09/2025</div>
-                <div class="project-description">
-                    Implementation of an image alignment algorithm that corrects RGB channel misregistration through pyramid downsampling and block matching techniques. The algorithm progressively refines alignment offsets across multiple scales to reconstruct high-quality color images with restored clarity.
-                </div>
-                <div class="tech-tags">
-                    <span class="tech-tag">Image Processing</span>
-                    <span class="tech-tag">Image Pyramid</span>
-                </div>
-            </a>
-        </li>
-        <li>
-            <a href="./projects/CS180project0.html" 
-               style="text-decoration: none; color: inherit; display: block;"
-               target="_blank">
-                <div class="project-title">UC Berkeley CS180 Project 0</div>
-                <div class="project-meta">Course project, 09/2025</div>
-                <div class="project-description">
-                    Exploration on how camera perspective and focal length fundamentally alter an image, from the naturalness of a portrait to the compressed depth of a landscape.
-                </div>
-                <div class="tech-tags">
-                    <span class="tech-tag">Camera</span>
-                    <span class="tech-tag">Computational Photography</span>
-                </div>
-            </a>
-        </li>
-    </ul>
-</div>
-
-                <!-- CV Page -->
-        <div id="cv" class="page">
-            <h2 class="section-title">Curriculum Vitae</h2>
-            
-            <div id="pdf-container">
-                <iframe src="./files/TianyuLi_CV.pdf" style="width:100%; height:600px; border:none;"></iframe>
+        <!-- NEWS -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-label">News</span>
+                <div class="section-line"></div>
             </div>
-
-            <div style="margin-top: 2rem; text-align: center; color: #666;">
-                <p>Alternatively, you can <a href="mailto:jacktianyuli@gmail.com">contact me</a> to request a copy of my CV.</p>
+            <div class="news-card">
+                <div class="card-date">10 / 2025</div>
+                <div class="card-body">Our paper <em>"LoR-SGS: Hyperspectral Image Compression via Low-Rank Spectral Gaussian Splatting"</em> (with Ting Wang, Prof. Xile Zhao and Prof. Chao Wang) has been accepted by <strong>IEEE Transactions on Geoscience and Remote Sensing (TGRS)</strong>.</div>
             </div>
+        </div>
+
+        <!-- EXPERIENCE -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-label">Experience</span>
+                <div class="section-line"></div>
+            </div>
+            <div class="card">
+                <div class="card-date">10 / 2025 — Present</div>
+                <div class="card-title">AI Intern</div>
+                <div class="card-sub">PACE Solutions Limited · Remote</div>
+                <div class="card-body">Built Claude API-based pipelines for insurance document translation (EN → Traditional ZH) and structured knowledge extraction, documenting complex financial rules from legacy backend code.</div>
+            </div>
+            <div class="card">
+                <div class="card-date">06 / 2025 — 07 / 2025</div>
+                <div class="card-title">MLE Project Intern, Smart Platform Group</div>
+                <div class="card-sub">Tencent Music Entertainment Group · Shenzhen, China</div>
+                <div class="card-body">Worked on backend model (sentence classification) fine-tuning and optimization for improved performance.</div>
+            </div>
+            <div class="card">
+                <div class="card-date">09 / 2024 — 06 / 2025</div>
+                <div class="card-title">Undergraduate Research Assistant</div>
+                <div class="card-sub">High-Dimensional Data Science and Imaging Group, SUSTech · Supervisor: Dr. Chao Wang</div>
+                <div class="card-body">Developed LoR-SGS, a Gaussian Splatting-based hyperspectral image compression model achieving 26% PSNR improvement over INR baselines. Awarded research grant from Special Funds for Guangdong College Students' Scientific and Technological Innovation.</div>
+            </div>
+        </div>
+
+        <!-- PUBLICATIONS -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-label">Publications</span>
+                <div class="section-line"></div>
+            </div>
+            <div class="card pub-card">
+                <div class="card-date">2025</div>
+                <div class="pub-title">LoR-SGS: Hyperspectral Image Compression via Low-Rank Spectral Gaussian Splatting</div>
+                <div class="pub-authors">Tianyu Li, Ting Wang, Xile Zhao, Chao Wang</div>
+                <div class="pub-journal">IEEE Transactions on Geoscience and Remote Sensing (TGRS), vol. 63</div>
+                <div class="pub-links">
+                    <a href="https://doi.org/10.1109/TGRS.2025.3623253" target="_blank" class="pub-link">paper →</a>
+                    <a href="https://github.com/JackTianyuLi/LoR-SGS" target="_blank" class="pub-link">code →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-label">Education</span>
+                <div class="section-line"></div>
+            </div>
+            <div class="card">
+                <div class="card-date">Fall 2026 — Incoming</div>
+                <div class="card-title">Master of Computational Data Science</div>
+                <div class="card-sub">Carnegie Mellon University · Pittsburgh, PA</div>
+            </div>
+            <div class="card">
+                <div class="card-date">08 / 2022 — 06 / 2026 (Expected)</div>
+                <div class="card-title">B.Sc. in Data Science and Big Data Technology</div>
+                <div class="card-sub">Southern University of Science and Technology (SUSTech) · China</div>
+                <div class="card-body">GPA: 3.87 / 4.0 &nbsp;·&nbsp; Rank: 4 / 49</div>
+            </div>
+            <div class="card">
+                <div class="card-date">08 / 2025 — 12 / 2025</div>
+                <div class="card-title">Berkeley International Study Program (BISP)</div>
+                <div class="card-sub">University of California, Berkeley · USA</div>
+                <div class="card-body">GPA: 4.0 / 4.0</div>
+            </div>
+        </div>
+
+        <!-- AWARDS -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-label">Honors &amp; Awards</span>
+                <div class="section-line"></div>
+            </div>
+            <div class="card">
+                <div class="card-date">09 / 2024</div>
+                <div class="card-title">Second Prize — National Mathematical Modeling Contest</div>
+                <div class="card-sub">Guangdong Division, China</div>
+            </div>
+            <div class="card">
+                <div class="card-date">02 / 2024</div>
+                <div class="card-title">Honorable Mention — Mathematical Contest in Modeling (MCM)</div>
+                <div class="card-sub">COMAP International Competition</div>
+            </div>
+        </div>
+
+        <!-- Interests -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-label">Interests</span>
+            <div class="section-line"></div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+            Outside of work, I am an avid volleyball and tennis player — competing 
+            in university tournaments and following the sport closely. I draw inspiration 
+            from the precision and court intelligence of players like 
+            <a href="https://en.wikipedia.org/wiki/Simone_Giannelli" target="_blank">Simone Giannelli</a> 
+            and <a href="https://en.wikipedia.org/wiki/Y%C5%ABki_Ishikawa" target="_blank">Ishikawa Yuki</a>. 
+            I also enjoy travelling and fitness, aiming to have a balanced life.
+            </div>
+        </div>
         </div>
     </main>
-
-    <script>
-        function showPage(pageId) {
-            // Hide all pages
-            const pages = document.querySelectorAll('.page');
-            pages.forEach(page => {
-                page.classList.remove('active');
-            });
-            
-            // Show selected page
-            document.getElementById(pageId).classList.add('active');
-            
-            // Update navigation
-            const navLinks = document.querySelectorAll('.nav-links a');
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-            });
-            
-            // Find and activate corresponding nav link
-            const activeLink = document.querySelector(`[onclick="showPage('${pageId}')"]`);
-            if (activeLink) {
-                activeLink.classList.add('active');
-            }
-        }
-        
-        function showProjectBlog(projectId) {
-            const blogId = projectId + '-blog';
-            showPage(blogId);
-        }
-        
-        function loadPhoto(event) {
-            const file = event.target.files[0];
-            if (file && file.type.startsWith('image/')) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const photoContainer = document.getElementById('photo-container');
-                    photoContainer.innerHTML = `
-                        <img src="${e.target.result}" alt="Profile Photo" class="profile-photo" onclick="document.getElementById('photo-upload').click()" style="cursor: pointer;" title="Click to change photo">
-                    `;
-                };
-                reader.readAsDataURL(file);
-            } else {
-                alert('Please select a valid image file.');
-            }
-        }
-        
-        function loadPDF(event) {
-            const file = event.target.files[0];
-            if (file && file.type === 'application/pdf') {
-                const fileURL = URL.createObjectURL(file);
-                const pdfContainer = document.getElementById('pdf-container');
-                pdfContainer.innerHTML = `
-                    <div style="text-align: center; margin-bottom: 1rem;">
-                        <button class="upload-btn" onclick="document.getElementById('pdf-input').click()" style="margin-right: 1rem;">
-                            🔄 Change PDF
-                        </button>
-                        <button class="upload-btn" onclick="downloadPDF('${fileURL}', '${file.name}')">
-                            📥 Download PDF
-                        </button>
-                    </div>
-                    <iframe src="${fileURL}" class="pdf-viewer" title="CV PDF Viewer">
-                        <p>Your browser does not support PDF viewing. <a href="${fileURL}" target="_blank">Click here to view the PDF</a>.</p>
-                    </iframe>
-                `;
-            } else {
-                alert('Please select a valid PDF file.');
-            }
-        }
-        
-        function downloadPDF(url, filename) {
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = filename || 'CV.pdf';
-            link.click();
-        }
-
-        // Smooth scrolling and academic presentation
-        document.addEventListener('DOMContentLoaded', function() {
-            // Add smooth transitions
-            document.body.style.transition = 'all 0.3s ease';
-        });
-    </script>
 </body>
 </html>

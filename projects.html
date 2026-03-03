@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects — Tianyu Li</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+    --bg: #f5f5f7;
+    --bg-card: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --border-hover: rgba(0,0,0,0.18);
+    --text: #1a1a2e;
+    --text-muted: #888899;
+    --text-dim: #555566;
+    --accent: #4a5bbf;
+    --accent-glow: rgba(74,91,191,0.08);
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+}
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; z-index: 0; }
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; border-bottom: 1px solid var(--border); background: rgba(245,245,247,0.85); backdrop-filter: blur(16px); }
+        nav { max-width: 1100px; margin: 0 auto; padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-family: var(--mono); font-size: 0.85rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .logo:hover { color: var(--text); }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links a { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; padding: 0.4rem 0.9rem; border-radius: 6px; transition: color 0.2s, background 0.2s; }
+        .nav-links a:hover { color: var(--text); background: rgba(0,0,0,0.05); }
+        .nav-links a.active { color: var(--text); }
+        main { max-width: 1100px; margin: 0 auto; padding: 100px 2rem 80px; position: relative; z-index: 1; }
+        .section-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-top: 2rem; }
+        .section-label { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+        .section-line { flex: 1; height: 1px; background: var(--border); }
+        .project-grid { display: grid; gap: 0.75rem; }
+        .project-card {
+            display: block; text-decoration: none; color: inherit;
+            border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem;
+            background: var(--bg-card); transition: border-color 0.2s, background 0.2s;
+            animation: fadeUp 0.4s ease both;
+        }
+        .project-card:hover { border-color: var(--border-hover); background: rgba(20,20,30,0.8); }
+        .project-card:nth-child(1) { animation-delay: 0.05s; }
+        .project-card:nth-child(2) { animation-delay: 0.10s; }
+        .project-card:nth-child(3) { animation-delay: 0.15s; }
+        .project-card:nth-child(4) { animation-delay: 0.20s; }
+        .project-card:nth-child(5) { animation-delay: 0.25s; }
+        .project-card:nth-child(6) { animation-delay: 0.30s; }
+        .project-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+        .project-title { font-size: 0.95rem; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; }
+        .project-desc { font-size: 0.875rem; color: var(--text-dim); line-height: 1.6; font-weight: 300; margin-bottom: 0.9rem; }
+        .tech-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .tech-tag { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); border: 1px solid var(--border); padding: 0.15rem 0.5rem; border-radius: 4px; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { nav { padding: 0 1rem; } main { padding: 80px 1rem 60px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="./index.html" class="logo">tianyu-li.me</a>
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./projects.html" class="active">Projects</a></li>
+                <li><a href="./cv.html">CV</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="section-header">
+            <span class="section-label">Projects</span>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="project-grid">
+            <a href="./projects/CS180project5.html" class="project-card">
+                <div class="project-meta">UC Berkeley CS180 &nbsp;·&nbsp; 11 / 2025</div>
+                <div class="project-title">Project 5 — Diffusion Models &amp; Flow Matching</div>
+                <div class="project-desc">DDPM with forward/reverse diffusion, time-conditioned U-Net, Classifier-Free Guidance, and FID evaluation.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">DDPM / DDIM</span>
+                    <span class="tech-tag">Image Generation</span>
+                    <span class="tech-tag">CFG</span>
+                    <span class="tech-tag">Deep Learning</span>
+                </div>
+            </a>
+            <a href="./projects/CS180project4.html" class="project-card">
+                <div class="project-meta">UC Berkeley CS180 &nbsp;·&nbsp; 11 / 2025</div>
+                <div class="project-title">Project 4 — Neural Radiance Fields (NeRF)</div>
+                <div class="project-desc">3D scene reconstruction via volume rendering, stratified sampling, and positional encoding.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">3D Reconstruction</span>
+                    <span class="tech-tag">Volume Rendering</span>
+                    <span class="tech-tag">Deep Learning</span>
+                </div>
+            </a>
+            <a href="./projects/CS180project3.html" class="project-card">
+                <div class="project-meta">UC Berkeley CS180 &nbsp;·&nbsp; 10 / 2025</div>
+                <div class="project-title">Project 3 — [Auto]Stitching Photo Mosaics</div>
+                <div class="project-desc">Automatic image stitching via homography estimation and feature matching.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Image Stitching</span>
+                    <span class="tech-tag">Homography</span>
+                    <span class="tech-tag">Feature Matching</span>
+                </div>
+            </a>
+            <a href="./projects/CS180project2.html" class="project-card">
+                <div class="project-meta">UC Berkeley CS180 &nbsp;·&nbsp; 09 / 2025</div>
+                <div class="project-title">Project 2 — Filters, Frequencies &amp; Blending</div>
+                <div class="project-desc">Gaussian/Laplacian stacks, hybrid images, and multi-resolution image blending.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Image Processing</span>
+                    <span class="tech-tag">Gaussian Filter</span>
+                    <span class="tech-tag">Frequency Domain</span>
+                </div>
+            </a>
+            <a href="./projects/CS180project1.html" class="project-card">
+                <div class="project-meta">UC Berkeley CS180 &nbsp;·&nbsp; 09 / 2025</div>
+                <div class="project-title">Project 1 — Image Alignment</div>
+                <div class="project-desc">RGB channel misregistration correction via pyramid downsampling and block matching.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Image Processing</span>
+                    <span class="tech-tag">Image Pyramid</span>
+                </div>
+            </a>
+            <a href="./projects/CS180project0.html" class="project-card">
+                <div class="project-meta">UC Berkeley CS180 &nbsp;·&nbsp; 09 / 2025</div>
+                <div class="project-title">Project 0 — Camera Perspective &amp; Focal Length</div>
+                <div class="project-desc">Exploration of how perspective and focal length fundamentally alter image characteristics.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Camera</span>
+                    <span class="tech-tag">Computational Photography</span>
+                </div>
+            </a>
+        </div>
+    </main>
+</body>
+</html>
