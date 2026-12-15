@@ -42,7 +42,10 @@
             background: var(--bg-card); transition: border-color 0.2s, background 0.2s;
             animation: fadeUp 0.4s ease both;
         }
-        .project-card:hover { border-color: var(--border-hover); background: rgba(20,20,30,0.8); }
+        a.project-card:hover { border-color: var(--border-hover); background: var(--accent-glow); }
+        a.project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .project-category { margin-top: 1.5rem; }
+        .project-category .section-label { font-size: 0.85rem; font-weight: 500; color: var(--text-dim); }
         .project-card:nth-child(1) { animation-delay: 0.05s; }
         .project-card:nth-child(2) { animation-delay: 0.10s; }
         .project-card:nth-child(3) { animation-delay: 0.15s; }
@@ -56,6 +59,27 @@
         .tech-tag { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); border: 1px solid var(--border); padding: 0.15rem 0.5rem; border-radius: 4px; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         @media (max-width: 640px) { nav { padding: 0 1rem; } main { padding: 80px 1rem 60px; } }
+        .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+
+.project-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.project-links a:hover {
+    opacity: 0.75;
+    text-decoration: underline;
+}
     </style>
 </head>
 <body>
@@ -76,6 +100,121 @@
             <div class="section-line"></div>
         </div>
 
+        <div class="section-header project-category">
+            <h2 class="section-label">Research &amp; Publications</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="project-grid">
+            <a href="https://doi.org/10.1109/TGRS.2025.3623253" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="project-meta">SUSTech Research · 09 / 2024 – 06 / 2025</div>
+                <div class="project-title">LoR-SGS — Hyperspectral Image Compression</div>
+                <div class="project-desc">First-author IEEE TGRS publication combining 2D Gaussian Splatting and low-rank tensor decomposition for hyperspectral image compression, with a 26% PSNR improvement over INR baselines.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Gaussian Splatting</span>
+                    <span class="tech-tag">Tensor Decomposition</span>
+                    <span class="tech-tag">Image Compression</span>
+                    <span class="tech-tag">PyTorch</span>
+                </div>
+            </a>
+            <div class="project-card">
+                <div class="project-meta">SUSTech Research · 01 / 2026 – 05 / 2026</div>
+                <div class="project-title">4D fMRI Compression via Block-Term Gaussian Splatting</div>
+                <div class="project-desc">Combined NMF, block-term tensor decomposition and 2D Gaussian Splatting for 4D fMRI compression, improving PSNR by 19% and reducing training GPU memory usage by 60–70%.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Gaussian Splatting</span>
+                    <span class="tech-tag">Tensor Decomposition</span>
+                    <span class="tech-tag">Medical Imaging</span>
+                    <span class="tech-tag">NMF</span>
+                    <span class="tech-tag">PyTorch</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header project-category">
+            <h2 class="section-label">Machine Learning Engineering &amp; Systems</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-meta">CMU 11-637 · 11 / 2026</div>
+                <div class="project-title">BERT Question Answering &amp; Azure Model Serving</div>
+                <div class="project-desc">Fine-tuned BERT on SQuAD, implemented length-aware batched inference and dynamic padding, and deployed a containerized endpoint using Azure Machine Learning and Azure Container Instances.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">BERT</span>
+                    <span class="tech-tag">Hugging Face</span>
+                    <span class="tech-tag">PyTorch</span>
+                    <span class="tech-tag">Azure ML</span>
+                    <span class="tech-tag">Model Serving</span>
+                    <span class="tech-tag">Batched Inference</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-meta">CMU 11-637 · 11 / 2026</div>
+                <div class="project-title">CPU/GPU Model Performance Benchmark</div>
+                <div class="project-desc">Compared training and validation performance across logistic regression, LeNet and AlexNet, observing a 13.5x GPU speedup for AlexNet in the benchmark.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">PyTorch</span>
+                    <span class="tech-tag">GPU Computing</span>
+                    <span class="tech-tag">Benchmarking</span>
+                    <span class="tech-tag">CNN</span>
+                    <span class="tech-tag">Azure</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-meta">CMU 11-637 · 09 / 2026</div>
+                <div class="project-title">Two-Tier Prediction Cache</div>
+                <div class="project-desc">Explored temporal locality, cache eviction and efficient prediction access through a two-tier in-memory and disk-based caching system.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Data Structures</span>
+                    <span class="tech-tag">Caching</span>
+                    <span class="tech-tag">Memory Management</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header project-category">
+            <h2 class="section-label">Data Science &amp; Distributed Computing</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="project-grid">
+            <div class="project-card">
+    <div class="project-meta">CMU 05-839 · 11 / 2026 - 12 / 2026</div>
+    <div class="project-title">WeatherLens — Context-Aware Weather Anomaly Detection</div>
+    <div class="project-desc">Co-developed a Streamlit application analyzing 416K+ observations from approximately 1,590 U.S. weather stations. Implemented interactive historical event visualizations and deployed the application.</div>
+    <div class="tech-tags">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Pandas</span>
+        <span class="tech-tag">Statistical Analysis</span>
+        <span class="tech-tag">Anomaly Detection</span>
+        <span class="tech-tag">Streamlit</span>
+        <span class="tech-tag">Data Visualization</span>
+    </div>
+    <div class="project-links">
+        <a href="https://weatherdomainlens.streamlit.app/" 
+           target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+        <a href="https://www.youtube.com/watch?v=M8IKfvclc7k" 
+           target="_blank" rel="noopener noreferrer">Presentation Video ↗</a>
+    </div>
+</div>
+            <a href="https://github.com/JackTianyuLi/STA321-project" target="_blank" rel="noopener noreferrer" class="project-card">
+                <div class="project-meta">SUSTech STA321 · 10 / 2024 - 12 /2024</div>
+                <div class="project-title">Distributed Stock Market Data Processing</div>
+                <div class="project-desc">Team project using Hadoop MapReduce to aggregate stock market transaction data and visualize capital flow patterns through a web interface.</div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">Hadoop</span>
+                    <span class="tech-tag">MapReduce</span>
+                    <span class="tech-tag">Distributed Computing</span>
+                    <span class="tech-tag">Data Visualization</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="section-header project-category">
+            <h2 class="section-label">Computer Vision &amp; Computational Photography</h2>
+            <div class="section-line"></div>
+        </div>
         <div class="project-grid">
             <a href="./projects/CS180project5.html" class="project-card">
                 <div class="project-meta">UC Berkeley CS180 &nbsp;·&nbsp; 11 / 2025</div>
